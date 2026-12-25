@@ -1,5 +1,14 @@
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        int opcaoEscolhida = 0;
+
+        Usuario usuario1 = new Usuario();
+        usuario1.progresso = 0;
+
         Livro entendendoAlgoritmos = new Livro();
         entendendoAlgoritmos.titulo = "Entendendo Algoritmos";
         entendendoAlgoritmos.autor = "Aditya Bhargava";
@@ -56,6 +65,42 @@ public class Main {
         designingDataIntensiveApplications.genero = "Dados";
         designingDataIntensiveApplications.anoDeLancamento = 2017;
         designingDataIntensiveApplications.avaliacao = 4.7;
+
+
+        System.out.println("Bem vindo a biblioteca: TRILHA JAVA!");
+        System.out.println("\n Digite seu nome para acessar sua biblioteca: ");
+        usuario1.nomeUsuario = scanner.nextLine();
+
+        while (opcaoEscolhida != 4) {
+            System.out.println("\n1- Listar livros na ordem sugerida");
+            System.out.println("2- Marcar livro como lido");
+            System.out.println("3- Acompanhar progresso");
+            System.out.println("4- Sair");
+            System.out.println("\nEscolha uma opção de 1 a 4: ");
+            opcaoEscolhida = scanner.nextInt();
+
+            if (opcaoEscolhida <= 0 || opcaoEscolhida >4) {
+                System.out.println("\nOpção inválida, você deve escolher uma opção de 1 a 4\n");
+                System.out.println("\"Digite qualquer tecla e de ENTER para voltar ao menu... \"");
+                scanner.next();
+            }
+
+            else if (opcaoEscolhida == 1) {
+                System.out.println("\n************************************************");
+                entendendoAlgoritmos.exibeFichaDoLivro();
+                logicaDeProgramacao.exibeFichaDoLivro();
+                proGit.exibeFichaDoLivro();
+                highPerformanceBrowserNetworking.exibeFichaDoLivro();
+                headFirstJava.exibeFichaDoLivro();
+                learningSql.exibeFichaDoLivro();
+                designingDataIntensiveApplications.exibeFichaDoLivro();
+                aiEngineering.exibeFichaDoLivro();
+                System.out.println("************************************************\n");
+                System.out.println("Digite qualquer tecla e de ENTER para voltar ao menu... ");
+                scanner.next();
+            }
+
+        }
 
 
     }
