@@ -9,6 +9,7 @@ public class Main {
         Usuario usuario1 = new Usuario();
         usuario1.progresso = 0;
 
+
         Livro entendendoAlgoritmos = new Livro();
         entendendoAlgoritmos.titulo = "Entendendo Algoritmos";
         entendendoAlgoritmos.autor = "Aditya Bhargava";
@@ -31,7 +32,7 @@ public class Main {
         proGit.avaliacao = 4.2;
 
         Livro highPerformanceBrowserNetworking = new Livro();
-        highPerformanceBrowserNetworking.titulo = "High Performance Browser Networking";
+        highPerformanceBrowserNetworking.titulo = "NetworkinHigh Performance Browserg";
         highPerformanceBrowserNetworking.autor = "Ilya Grigorik";
         highPerformanceBrowserNetworking.genero = "Internet/Redes";
         highPerformanceBrowserNetworking.anoDeLancamento = 2013;
@@ -81,9 +82,11 @@ public class Main {
 
             if (opcaoEscolhida <= 0 || opcaoEscolhida >4) {
                 System.out.println("\nOpção inválida, você deve escolher uma opção de 1 a 4\n");
-                System.out.println("\"Digite qualquer tecla e de ENTER para voltar ao menu... \"");
-                scanner.next();
+                scanner.next();System.out.println("\nPressione ENTER para voltar ao menu...");
+                scanner.nextLine();
+                scanner.nextLine();
             }
+            //Este duplo scanner serve para clicar enter ir direto ao menu, e não precisar digitar um numero e enter.
 
             else if (opcaoEscolhida == 1) {
                 System.out.println("\n************************************************");
@@ -96,8 +99,53 @@ public class Main {
                 designingDataIntensiveApplications.exibeFichaDoLivro();
                 aiEngineering.exibeFichaDoLivro();
                 System.out.println("************************************************\n");
-                System.out.println("Digite qualquer tecla e de ENTER para voltar ao menu... ");
-                scanner.next();
+                System.out.println("\nPressione ENTER para voltar ao menu...");
+                scanner.nextLine();
+                scanner.nextLine();
+            } else if (opcaoEscolhida == 2) {
+                System.out.println("\n1- Entendendo algoritmos");
+                System.out.println("2- Lógica de programação");
+                System.out.println("3- Pro Git");
+                System.out.println("4- NetworkinHigh Performance Browserg");
+                System.out.println("5- Head first Java");
+                System.out.println("6- Learning SQL");
+                System.out.println("7- Designing Data-Intensive Applications");
+                System.out.println("8- AI engineering");
+                System.out.println("\nDigite o número do livro você leu: ");
+                int numeroLivroEscolhido = scanner.nextInt();
+
+                if (numeroLivroEscolhido == 1) {
+                    entendendoAlgoritmos.lido = true;
+                    System.out.println("\nStatus alterado para lido.");
+                } else if (numeroLivroEscolhido == 2) {
+                    logicaDeProgramacao.lido = true;
+                    System.out.println("\nStatus alterado para lido.");
+                } else if (numeroLivroEscolhido == 3) {
+                    proGit.lido = true;
+                    System.out.println("\nStatus alterado para lido.");
+                } else if (numeroLivroEscolhido == 4) {
+                    highPerformanceBrowserNetworking.lido = true;
+                    System.out.println("\nStatus alterado para lido.");
+                } else if (numeroLivroEscolhido == 5) {
+                    headFirstJava.lido = true;
+                    System.out.println("\nStatus alterado para lido.");
+                } else if (numeroLivroEscolhido == 6) {
+                    learningSql.lido = true;
+                    System.out.println("\nStatus alterado para lido.");
+                } else if (numeroLivroEscolhido == 7) {
+                    designingDataIntensiveApplications.lido = true;
+                    System.out.println("\nStatus alterado para lido.");
+                } else if (numeroLivroEscolhido == 8) {
+                    aiEngineering.lido = true;
+                    System.out.println("\nStatus alterado para lido.");
+                } else {
+                    System.out.println("\nNúmero inválido.");
+                }
+
+                System.out.println("\nPressione ENTER para voltar ao menu...");
+                scanner.nextLine();
+                scanner.nextLine();
+
             }
 
         }
