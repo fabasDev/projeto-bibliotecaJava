@@ -9,6 +9,8 @@ public class Main {
         Usuario usuario1 = new Usuario();
         usuario1.progresso = 0;
 
+        double totalDeLivros = 8;
+        double livrosLidos = 0;
 
         Livro entendendoAlgoritmos = new Livro();
         entendendoAlgoritmos.titulo = "Entendendo Algoritmos";
@@ -68,7 +70,7 @@ public class Main {
         designingDataIntensiveApplications.avaliacao = 4.7;
 
 
-        System.out.println("Bem vindo a biblioteca: TRILHA JAVA!");
+        System.out.println("Bem vindo a biblioteca: TRILHA JAVA, " + usuario1.nomeUsuario);
         System.out.println("\n Digite seu nome para acessar sua biblioteca: ");
         usuario1.nomeUsuario = scanner.nextLine();
 
@@ -102,7 +104,9 @@ public class Main {
                 System.out.println("\nPressione ENTER para voltar ao menu...");
                 scanner.nextLine();
                 scanner.nextLine();
-            } else if (opcaoEscolhida == 2) {
+            }
+
+            else if (opcaoEscolhida == 2) {
                 System.out.println("\n1- Entendendo algoritmos");
                 System.out.println("2- Lógica de programação");
                 System.out.println("3- Pro Git");
@@ -116,6 +120,8 @@ public class Main {
 
                 if (numeroLivroEscolhido == 1) {
                     entendendoAlgoritmos.lido = true;
+                    livrosLidos++;
+                    usuario1.progresso = (livrosLidos / totalDeLivros) * 100;
                     System.out.println("\nStatus alterado para lido.");
                 } else if (numeroLivroEscolhido == 2) {
                     logicaDeProgramacao.lido = true;
@@ -146,6 +152,14 @@ public class Main {
                 scanner.nextLine();
                 scanner.nextLine();
 
+            }
+
+            else if (opcaoEscolhida == 3) {
+                System.out.println("\n********************************************************************");
+                System.out.println("Progresso de: " + usuario1.nomeUsuario.toUpperCase() + "\n");
+                System.out.println("livros lidos: " + (int) livrosLidos + " de " + (int) totalDeLivros + " Livros");
+                System.out.println("Progresso: " + usuario1.progresso + "%");
+                System.out.println("********************************************************************");
             }
 
         }
