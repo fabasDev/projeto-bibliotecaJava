@@ -34,7 +34,7 @@ public class Main {
         proGit.avaliacao = 4.2;
 
         Livro highPerformanceBrowserNetworking = new Livro();
-        highPerformanceBrowserNetworking.titulo = "NetworkinHigh Performance Browserg";
+        highPerformanceBrowserNetworking.titulo = "High Performance Browser Networking";
         highPerformanceBrowserNetworking.autor = "Ilya Grigorik";
         highPerformanceBrowserNetworking.genero = "Internet/Redes";
         highPerformanceBrowserNetworking.anoDeLancamento = 2013;
@@ -70,9 +70,10 @@ public class Main {
         designingDataIntensiveApplications.avaliacao = 4.7;
 
 
-        System.out.println("Bem vindo a biblioteca: TRILHA JAVA, " + usuario1.nomeUsuario);
+        System.out.println("Biblioteca TRILHA JAVA");
         System.out.println("\n Digite seu nome para acessar sua biblioteca: ");
         usuario1.nomeUsuario = scanner.nextLine();
+        System.out.println("Bem vindo " + usuario1.nomeUsuario.toUpperCase() + "!");
 
         while (opcaoEscolhida != 4) {
             System.out.println("\n1- Listar livros na ordem sugerida");
@@ -82,9 +83,9 @@ public class Main {
             System.out.println("\nEscolha uma opção de 1 a 4: ");
             opcaoEscolhida = scanner.nextInt();
 
-            if (opcaoEscolhida <= 0 || opcaoEscolhida >4) {
+            if (opcaoEscolhida <= 0 || opcaoEscolhida > 4) {
                 System.out.println("\nOpção inválida, você deve escolher uma opção de 1 a 4\n");
-                scanner.next();System.out.println("\nPressione ENTER para voltar ao menu...");
+                System.out.println("\nPressione ENTER para voltar ao menu...");
                 scanner.nextLine();
                 scanner.nextLine();
             }
@@ -110,41 +111,103 @@ public class Main {
                 System.out.println("\n1- Entendendo algoritmos");
                 System.out.println("2- Lógica de programação");
                 System.out.println("3- Pro Git");
-                System.out.println("4- NetworkinHigh Performance Browserg");
+                System.out.println("4- High Performance Browser Networking");
                 System.out.println("5- Head first Java");
                 System.out.println("6- Learning SQL");
                 System.out.println("7- Designing Data-Intensive Applications");
                 System.out.println("8- AI engineering");
-                System.out.println("\nDigite o número do livro você leu: ");
+                System.out.println("\nDigite o número do livro que você leu: ");
                 int numeroLivroEscolhido = scanner.nextInt();
 
                 if (numeroLivroEscolhido == 1) {
-                    entendendoAlgoritmos.lido = true;
-                    livrosLidos++;
-                    usuario1.progresso = (livrosLidos / totalDeLivros) * 100;
-                    System.out.println("\nStatus alterado para lido.");
-                } else if (numeroLivroEscolhido == 2) {
-                    logicaDeProgramacao.lido = true;
-                    System.out.println("\nStatus alterado para lido.");
-                } else if (numeroLivroEscolhido == 3) {
-                    proGit.lido = true;
-                    System.out.println("\nStatus alterado para lido.");
-                } else if (numeroLivroEscolhido == 4) {
-                    highPerformanceBrowserNetworking.lido = true;
-                    System.out.println("\nStatus alterado para lido.");
-                } else if (numeroLivroEscolhido == 5) {
-                    headFirstJava.lido = true;
-                    System.out.println("\nStatus alterado para lido.");
-                } else if (numeroLivroEscolhido == 6) {
-                    learningSql.lido = true;
-                    System.out.println("\nStatus alterado para lido.");
-                } else if (numeroLivroEscolhido == 7) {
-                    designingDataIntensiveApplications.lido = true;
-                    System.out.println("\nStatus alterado para lido.");
-                } else if (numeroLivroEscolhido == 8) {
-                    aiEngineering.lido = true;
-                    System.out.println("\nStatus alterado para lido.");
-                } else {
+                    if (entendendoAlgoritmos.lido) {
+                        System.out.println("\nEste livro já foi marcado como lido anteriormente.");
+                    } else {
+                        entendendoAlgoritmos.lido = true;
+                        livrosLidos++;
+                        usuario1.progresso = (livrosLidos / totalDeLivros) * 100;
+                        System.out.println("\nStatus alterado para lido.");
+                    }
+                }
+
+                else if (numeroLivroEscolhido == 2) {
+                    if (logicaDeProgramacao.lido) {
+                        System.out.println("\nEste livro já foi marcado como lido anteriormente.");
+                    } else {
+                        logicaDeProgramacao.lido = true;
+                        livrosLidos++;
+                        usuario1.progresso = (livrosLidos / totalDeLivros) * 100;
+                        System.out.println("\nStatus alterado para lido.");
+                    }
+                }
+
+                else if (numeroLivroEscolhido == 3) {
+                    if (proGit.lido) {
+                        System.out.println("\nEste livro já foi marcado como lido anteriormente.");
+                    } else {
+                        proGit.lido = true;
+                        livrosLidos++;
+                        usuario1.progresso = (livrosLidos / totalDeLivros) * 100;
+                        System.out.println("\nStatus alterado para lido.");
+                    }
+                }
+
+                else if (numeroLivroEscolhido == 4) {
+                    if (highPerformanceBrowserNetworking.lido) {
+                        System.out.println("\nEste livro já foi marcado como lido anteriormente.");
+                    } else {
+                        highPerformanceBrowserNetworking.lido = true;
+                        livrosLidos++;
+                        usuario1.progresso = (livrosLidos / totalDeLivros) * 100;
+                        System.out.println("\nStatus alterado para lido.");
+                    }
+                }
+
+                else if (numeroLivroEscolhido == 5) {
+                    if (headFirstJava.lido) {
+                        System.out.println("\nEste livro já foi marcado como lido anteriormente.");
+                    } else {
+                        headFirstJava.lido = true;
+                        livrosLidos++;
+                        usuario1.progresso = (livrosLidos / totalDeLivros) * 100;
+                        System.out.println("\nStatus alterado para lido.");
+                    }
+                }
+
+                else if (numeroLivroEscolhido == 6) {
+                    if (learningSql.lido) {
+                        System.out.println("\nEste livro já foi marcado como lido anteriormente.");
+                    } else {
+                        learningSql.lido = true;
+                        livrosLidos++;
+                        usuario1.progresso = (livrosLidos / totalDeLivros) * 100;
+                        System.out.println("\nStatus alterado para lido.");
+                    }
+                }
+
+                else if (numeroLivroEscolhido == 7) {
+                    if (designingDataIntensiveApplications.lido) {
+                        System.out.println("\nEste livro já foi marcado como lido anteriormente.");
+                    } else {
+                        designingDataIntensiveApplications.lido = true;
+                        livrosLidos++;
+                        usuario1.progresso = (livrosLidos / totalDeLivros) * 100;
+                        System.out.println("\nStatus alterado para lido.");
+                    }
+                }
+
+                else if (numeroLivroEscolhido == 8) {
+                    if (aiEngineering.lido) {
+                        System.out.println("\nEste livro já foi marcado como lido anteriormente.");
+                    } else {
+                        aiEngineering.lido = true;
+                        livrosLidos++;
+                        usuario1.progresso = (livrosLidos / totalDeLivros) * 100;
+                        System.out.println("\nStatus alterado para lido.");
+                    }
+                }
+
+                else {
                     System.out.println("\nNúmero inválido.");
                 }
 
@@ -158,8 +221,13 @@ public class Main {
                 System.out.println("\n********************************************************************");
                 System.out.println("Progresso de: " + usuario1.nomeUsuario.toUpperCase() + "\n");
                 System.out.println("livros lidos: " + (int) livrosLidos + " de " + (int) totalDeLivros + " Livros");
-                System.out.println("Progresso: " + usuario1.progresso + "%");
+                System.out.printf("Progresso: %.1f%%%n", usuario1.progresso);
                 System.out.println("********************************************************************");
+            }
+
+            else if (opcaoEscolhida == 4) {
+                System.out.println("\nEncerrando o programa...");
+                break;
             }
 
         }
